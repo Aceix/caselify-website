@@ -59,11 +59,12 @@ const { handleSubmit, isSubmitting } = useForm({
 
 // Basic list of countries for the select (can be replaced with API fetch)
 const countries = [
+  { id: "GH", title: "Ghana" },
   { id: "NG", title: "Nigeria" },
-  { id: "US", title: "United States" },
-  { id: "GB", title: "United Kingdom" },
-  { id: "CA", title: "Canada" },
   { id: "ZA", title: "South Africa" },
+  { id: "GB", title: "United Kingdom" },
+  { id: "US", title: "United States" },
+  { id: "CA", title: "Canada" },
 ];
 
 const onSubmit = handleSubmit(async (values: any) => {
@@ -89,10 +90,8 @@ const onSubmit = handleSubmit(async (values: any) => {
       description: "Please check your email for account setup instructions",
     });
 
-    // Optionally redirect to a success page
-    // router.push({ name: "activate-account" });
-    
-    // For now, clear the form or show success state
+    // Redirect to the success page
+    router.push({ name: "activate-account" });
   } catch (error: any) {
     const errorMessage = error.data?.message || error.message || "Failed to sign up";
     toast.error("Signup failed", {
